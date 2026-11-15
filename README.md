@@ -74,6 +74,28 @@ All variables are optional. Set at least one provider key for real AI analysis; 
 
 `.env.local` is git-ignored. Never prefix the key with `NEXT_PUBLIC_`, which would expose it to the browser.
 
+## Deploy to Cloudflare Workers
+
+The app runs on Cloudflare Workers via the [OpenNext adapter](https://opennext.js.org/cloudflare) (`@opennextjs/cloudflare`). The API routes run on the Worker, so no separate server is needed. Config lives in `wrangler.jsonc` and `open-next.config.ts`.
+
+**Test the Workers build locally** (uses your `.env.local`):
+
+```bash
+npm run preview
+```
+
+This builds with OpenNext and serves the app in the real Workers runtime at [http://localhost:8787](http://localhost:8787).
+
+**Deploy from GitHub (Workers Builds):**
+
+1. In the Cloudflare dashboard: **Workers & Pages → Create → Import a repository**, and pick this repo.
+2. Set the **project name** to `ai-support-ticket-analyzer`. It must match `name` in `wrangler.jsonc`.
+3. Set the **build command** to `npx opennextjs-cloudflare build` and the **deploy command** to `npx opennextjs-cloudflare deploy`.
+4. Leave build variables empty and deploy.
+5. In the Worker's **Settings → Variables and Secrets**, add `GROQ_API_KEY` (and any other provider keys) as **Secrets**, then redeploy. Without a key, the deployed app runs in demo mode.
+
+**Or deploy from your machine:** `npx wrangler login`, then `npm run deploy`.
+
 ## Scripts
 
 | Command         | Description                 |
@@ -82,6 +104,8 @@ All variables are optional. Set at least one provider key for real AI analysis; 
 | `npm run build` | Production build            |
 | `npm start`     | Serve the production build  |
 | `npm run lint`  | Run ESLint                  |
+| `npm run preview` | Build for Cloudflare and preview in the Workers runtime |
+| `npm run deploy`  | Build for Cloudflare and deploy (needs `wrangler login`) |
 
 ## Project structure
 
