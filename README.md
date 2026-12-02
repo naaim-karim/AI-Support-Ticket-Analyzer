@@ -1,6 +1,6 @@
 # AI Support Ticket Analyzer
 
-A small portfolio demo that triages customer support messages with an LLM. Paste a ticket and get:
+A small demo that triages customer support messages with an LLM. Paste a ticket and get:
 
 - **Issue category** (Billing, Technical Issue, Account Access, Bug Report, …)
 - **Urgency** (Low / Medium / High) with a one-line reason
